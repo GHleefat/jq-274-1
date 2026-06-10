@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>弹性碰撞物理模拟 - 动量守恒演示</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>🎱 弹性碰撞物理模拟</h1>
+      <p class="subtitle">点击画布添加小球 · 拖拽设置初始速度 · 观察动量守恒与能量变化</p>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>小球参数</h2>
+          <div class="control">
+            <label>
+              质量: <span id="massValue">5</span> kg
+            </label>
+            <input type="range" id="massSlider" min="1" max="20" step="0.5" value="5" />
+          </div>
+          <div class="control">
+            <label>
+              半径: <span id="radiusValue">20</span> px
+            </label>
+            <input type="range" id="radiusSlider" min="8" max="50" step="1" value="20" />
+          </div>
+          <div class="control">
+            <label>颜色</label>
+            <input type="color" id="colorPicker" value="#4f9dff" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>全局参数</h2>
+          <div class="control">
+            <label>
+              弹性系数: <span id="elasticityValue">1.00</span>
+            </label>
+            <input type="range" id="elasticitySlider" min="0" max="1" step="0.01" value="1" />
+            <div class="hint">1 = 完全弹性（动能守恒），0 = 完全非弹性</div>
+          </div>
+          <div class="control">
+            <label>
+              边界弹性: <span id="wallElasticityValue">1.00</span>
+            </label>
+            <input type="range" id="wallElasticitySlider" min="0" max="1" step="0.01" value="1" />
+          </div>
+          <div class="control checkbox">
+            <label>
+              <input type="checkbox" id="gravityToggle" />
+              启用重力
+            </label>
+          </div>
+          <div class="control">
+            <label>
+              重力: <span id="gravityValue">0.2</span>
+            </label>
+            <input type="range" id="gravitySlider" min="0" max="1" step="0.01" value="0.2" />
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>实时数据</h2>
+          <div class="stats">
+            <div class="stat-row">
+              <span class="stat-label">小球数量:</span>
+              <span class="stat-value" id="ballCount">0</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">总动能:</span>
+              <span class="stat-value" id="totalKE">0.00</span>
+              <span class="stat-unit">J</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">总动量 X:</span>
+              <span class="stat-value" id="totalPX">0.00</span>
+              <span class="stat-unit">kg·m/s</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">总动量 Y:</span>
+              <span class="stat-value" id="totalPY">0.00</span>
+              <span class="stat-unit">kg·m/s</span>
+            </div>
+            <div class="stat-row highlight">
+              <span class="stat-label">总动量大小:</span>
+              <span class="stat-value" id="totalP">0.00</span>
+              <span class="stat-unit">kg·m/s</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>操作</h2>
+          <div class="buttons">
+            <button id="pauseBtn" class="btn">⏸ 暂停</button>
+            <button id="resetBtn" class="btn btn-danger">🗑 清空</button>
+            <button id="randomBtn" class="btn btn-primary">🎲 随机添加</button>
+          </div>
+          <div class="hint center">点击画布放置小球，拖拽设置速度方向</div>
+        </div>
+
+        <div class="panel legend">
+          <h2>图例说明</h2>
+          <ul>
+            <li><span class="dot drag"></span> 拖拽方向 = 初速度方向</li>
+            <li><span class="dot arrow"></span> 箭头长度 ∝ 速度大小</li>
+            <li><span class="dot size"></span> 球半径 ∝ √质量（可独立设置）</li>
+          </ul>
+        </div>
+      </aside>
+
+      <section class="canvas-wrap">
+        <canvas id="simCanvas"></canvas>
+        <div id="dragHint" class="drag-hint hidden">
+          松开鼠标创建小球
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="physics.js"></script>
+</body>
+</html>
